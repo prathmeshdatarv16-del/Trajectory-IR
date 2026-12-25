@@ -44,6 +44,8 @@ class ProjectorPolicy:
             raise PolicyError(
                 f"unsupported size_metric {self.size_metric!r}; only {SIZE_METRIC!r} is implemented"
             )
+        if isinstance(self.default_budget, bool):
+            raise PolicyError("default_budget must be an integer when set")
         if self.default_budget is not None and self.default_budget < 0:
             raise PolicyError("default_budget must be non-negative")
         if not self.always_include_kinds:
